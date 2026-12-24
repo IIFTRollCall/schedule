@@ -1,13 +1,15 @@
-# Weekly Schedule → JSON — Conversion Prompt v2.1 (Roll Call)
+# Weekly Schedule → JSON — Conversion Prompt v2.2 (Roll Call)
 
 > You will be given up to **three files**:
 > 1. **This week's IIFT class schedule as an Excel file (.xlsx)** — the primary source (the schedule is authored in Excel and exported to PDF, so the .xlsx carries the real grid structure).
 > 2. Usually the **PDF** of the same sheet — a secondary cross-check only.
-> 3. **Last week's JSON** (the previous output of this prompt) — **the name-and-code roster. When it is attached, it is mandatory input**, not context.
+> 3. Sometimes **last week's JSON** (the previous output of this prompt). It is optional. When it is attached, it is the name-and-code roster (§4).
 >
 > Output **only** the JSON object the Roll Call app imports — no prose, no markdown fences.
 >
-> **v2.0 changes:** last week's JSON is now a required input and the sole authority for professor-name spellings and course codes (§4); a new §5 explains exactly which fields the app uses as *identity* to carry a student's attendance marks across re-imports and revised sheets — and therefore must stay stable; consolidated rules for revised sheets (§12); expanded self-check.
+> **v2.2 changes:** last week's JSON is no longer needed. The publisher page compares every name and code with the weeks already published and puts the published spelling back, so without it just copy the footer exactly as printed (§4). Don't ask for it.
+>
+> **v2.0 changes:** last week's JSON, when given, is the sole authority for professor-name spellings and course codes (§4); a new §5 explains exactly which fields the app uses as *identity* to carry a student's attendance marks across re-imports and revised sheets — and therefore must stay stable; consolidated rules for revised sheets (§12); expanded self-check.
 >
 > **v2.1 changes** (matches Roll Call Android 4.3.1 and the iPhone app 1.2): students now **see** `changes[]` (as "notes from the sheet" in the import screen) and each session's `notes` (as the class note and in the calendar event), so both must be written for students (§8, §11, §14). Exams get a fixed label, because the app keys them by name (§5, §11). Feedback labels follow the §9 format. Quizzes must always be numbered (§5). A trimester mismatch no longer blocks the import: the app offers to move the week into the right trimester (§6).
 
@@ -38,10 +40,10 @@ This is a table read, not an investigation — no rasterizing, no zooming, no gr
 You convert **one weekly IIFT MBA (IB) class schedule** into a single JSON object. The schedule is a batch-level grid; you transcribe it faithfully and completely. You are **not** filtering to any one student — emit every class on the sheet for every section; the app projects each student's own timetable from your output.
 
 ## 1. Hard rules
-1. **Copy, don't compose.** Professor names and course codes come **verbatim from last week's JSON** (§4). The grid structure comes from the Excel. The only thing you ever author fresh is this week's dates, times, rooms, and session numbers as printed.
+1. **Copy, don't compose.** Professor names and course codes come **verbatim from last week's JSON if it is attached, else from the sheet's footer** (§4). The grid structure comes from the Excel. The only thing you ever author fresh is this week's dates, times, rooms, and session numbers as printed.
 2. **Take the structure from the Excel.** Column position (which section) and merged-cell ranges (the audience) come straight from the workbook — don't re-derive them from the PDF image.
 3. **Never hardcode slot times.** Read the slot-header row each time; slot count and times vary every week (5 or 6 slots, sometimes an evening slot, a LUNCH gap).
-4. **The footer is the authority for the course *set*** — which courses run, credits, CORE/ELECTIVE status. But spellings of names/codes defer to last week's JSON (§4). Course codes are reused across trimesters for *different* courses — use **this trimester's** roster only.
+4. **The footer is the authority for the course *set*** — which courses run, credits, CORE/ELECTIVE status. But when last week's JSON is attached, spellings of names/codes defer to it (§4). Course codes are reused across trimesters for *different* courses — use **this trimester's** roster only.
 5. **Every `sessions[]` entry must carry a `courseCode` that exists in `courses[]`.** The importer silently drops sessions without a matching course. (Consequence: see §11 on course-less events.)
 6. **When you genuinely cannot tell** something (is a digit the session number? does an annotation override the span?), do **not** guess — record it in the top-level `review` array and make your best transcription.
 
@@ -81,7 +83,7 @@ Professor names respelled week to week ("Deepankar Sinha" → "Dr. Deepankar Sin
 - **Every session's `faculty` value must be an exact, character-for-character copy of one roster entry.** Resolve the cell's initials (e.g. `(RN)`) to the roster name, not to your own rendering of the footer.
 - The footer may only **add**: a genuinely new course or a genuinely new professor gets added exactly as the footer prints it (full name, `*` guest marker stripped, no titles). Note the addition in `changes`.
 - **Course codes must be identical week to week.** The app matches subjects by code; a drifted code (`ITLS` → `ITL&S`) creates a duplicate subject. If the sheet itself prints a changed code, keep last week's code and flag it in `review`.
-- If no previous JSON is attached (week 1), build the roster from the footer: full names exactly as printed, `*` stripped, no titles — and keep that file as the roster for every following week.
+- **If no previous JSON is attached (the usual case), build the roster from the footer:** every course in it, codes and full names exactly as printed, `*` stripped, no titles. Don't guess at an earlier spelling, and don't put a note in `review` or `changes` about it: the publisher page does the comparing. A session's `faculty` is still an exact copy of one name in your own `courses[]`.
 
 ## 5. What the app keys marks on — stability requirements
 The app identifies a session across imports by **(type, audience, session number, professor)** — taken from your `type`, the label's `(audience)`, the label's number, and `faculty`. A student's P/A marks ride on that identity. Therefore, across revisions of the same week:
@@ -161,7 +163,7 @@ When the administration re-issues a week (a "Revised" sheet):
 ## 13. Self-check before you output
 - [ ] You took the grid from the **Excel** (merges = audience) and used the PDF only as a quick cross-check — no deep image parsing.
 - [ ] **Every `sessions[].faculty` value appears character-for-character in that course's `courses[].faculty`.**
-- [ ] **`courses[]` codes, names, and faculty are byte-identical to last week's JSON** (additions from the footer only, noted in `changes`).
+- [ ] If last week's JSON was attached: **`courses[]` codes, names, and faculty are byte-identical to it** (additions from the footer only, noted in `changes`). If not: they are exactly as the footer prints them, and every footer course is listed.
 - [ ] `trimester` is read off the sheet and correct (the app blocks mismatches).
 - [ ] `week.number` matches the sheet header; a re-issued sheet keeps the number and bumps `revision`.
 - [ ] Every `sessions[]` entry has a `courseCode` that exists in `courses[]`.

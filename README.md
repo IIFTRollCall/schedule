@@ -10,46 +10,66 @@ and import the files it lists. Nobody forwards JSON files on WhatsApp any more.
 
 ---
 
-## Once, when the repository is set up
+## Once: turn on one-click publishing (3 minutes, on the maintainer's own laptop)
 
-In the repository click **Add file → Create new file**, name it `.nojekyll` (with the dot), leave it empty and click **Commit changes**. The site then updates faster after each upload, and editing a `.md` file can never break it.
+1. Open the publisher page: https://iiftrollcall.github.io/schedule/publisher.html and bookmark it.
+2. Click **turn on one-click publishing** and follow its four steps. They make a GitHub **token**: a password that can only change this repository. Most of GitHub's form is filled in for you; you choose **Only select repositories → schedule** and check that **Contents** says **Read and write**.
+3. Paste the token and click **turn it on**. The page tests it, and changes nothing students see.
 
-## Every week (about 5 minutes after the Claude step)
+The token lives in that browser only and lasts a year; the page warns you three weeks before it ends. **Never** send it to anyone: each maintainer makes their own. Laptop lost or sold? Delete the token on GitHub (your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens**): it stops working at once.
 
-**First, make the JSON in Claude, as before.** Paste `weekly_schedule_to_json_prompt.md` with this week's .xlsx, the PDF and **last week's JSON**. To get last week's JSON, open the publisher page and click **download it** next to "newest".
+(Also once, if it isn't there yet: **Add file → Create new file**, name it `.nojekyll`, leave it empty, **Commit changes**. The site then updates faster.)
 
-Then open the publisher page: https://iiftrollcall.github.io/schedule/publisher.html (always use this one: a downloaded copy can go out of date). Its steps are numbered, and the numbers below are the same.
+## Every week
 
-1. **The new schedule.** Drop the JSON in and read what it says:
-   - the **summary**: week, dates, classes per section;
+1. **Claude:** give it `weekly_schedule_to_json_prompt.md` with this week's .xlsx and the PDF. Download the JSON. (Last week's JSON is no longer needed.)
+2. **The publisher page:** drop the JSON in and read what it says:
+   - **answer this first:** a course or professor that might be the same as a published one. Pick an answer. If you're not sure, look at the sheet's footer;
+   - **corrected to match the published weeks:** spellings the page put back by itself. A respelled course code would make a second subject on every phone;
    - the **checks**: a red box stops you; a yellow box is worth a look ("claude wasn't sure: ..." lines are Claude's own doubts); a yellow box with a checkbox needs you to tick it; a yellow box with a text box needs you to type the number it asks for;
    - for a revised sheet, **what changed from the published version**;
    - the **notes students will see**: every student sees the first 8, so make sure they read well.
-
-   Optionally type a short note for this update ("fri slot moved to 11:00"). Students see it with the update.
-2. **Make the files.** Click **make the files**.
-3. **Upload the week's file.** Click **download T5-W08-r1.json** (the name changes each week, and the page skips any name already on the site), open the **upload page** link, drag the file in and click **Commit changes**. The name must be exactly what the page shows: if your browser saved it as `T5-W08-r1 (1).json`, rename it first.
-4. **Replace latest.json.** Click **copy latest.json**, open the **latest.json on github** link, click in the text, press **ctrl+a** (cmd+a on a Mac) and **ctrl+v**, then click **Commit changes** twice. (The very first time this step is called **create latest.json**, and the link opens **a new file called latest.json**: just paste.)
-5. **Check it's live.** Click **check it's live**. It says "saved on github ✓" first, then **live ✓** when the site has both latest.json and the week's file (1 to 5 minutes), and the steps fold away. You're done. Until then the page won't make new files.
+3. Click **publish**. The page puts both files on GitHub in one go and says **live ✓** when phones can get them (1 to 5 minutes). You can close the page meanwhile.
 
 Optional: post one line in the class group, for example "week 8 is out, open roll call".
-
-If you close the publisher page halfway, open it again: it remembers the files it made and picks up from there. It won't make new files until all of them are on the site; if you never uploaded them, click **forget these files**.
-
-Each time it opens, the page also checks that the newest files latest.json lists are really on the site. A red box at the top means one isn't: see the table below.
 
 **A revised sheet in the middle of the week:** the same steps. The publisher names it `-r2`, `-r3` by itself, and students see what changed.
 
 **Exam schedules** (sent by mail, no week number): convert them with `exam_schedule_to_json_prompt.md` and publish them the same way. The publisher asks what the sheet is: **mid-term exams**, **end-term exams** or **something else** (a one-off extra sheet). It never picks an exam schedule that is already published for you: to revise one, click **mid-term exams** or **end-term exams** yourself. If the revision takes exams or quizzes away, it asks you to tick that this is right. A sheet with ordinary classes in it starts on **something else**: it's probably a week whose number Claude left out, so ask Claude to add it.
 
+**Names in a new trimester:** there is nothing published to compare with, so the first sheet's spellings become the ones every later week is corrected to. Read its course list carefully.
+
 **A new trimester:** publish its first sheet as usual. The publisher asks you to tick "this starts trimester N". Each student's app then asks before switching trimester.
 
 **A sheet for an older trimester** than the feed's is usually a mistake in its "trimester": ask Claude to fix it. It is right only in two cases: a new batch's first trimester after the old batch's last (trimester 4 after 6), or undoing a mistaken "starts trimester 6". Then type the trimester's number in the box to publish it. The newer trimester's files leave the list. Students whose app already moved to the newer trimester don't get the sheet by themselves: send it in the class group and ask them to import it by hand.
+
+## A new Android app
+
+1. In the unzipped `android-native` folder, double-click **Build Roll Call.cmd**. `RollCall-<version>.apk` appears on the Desktop.
+2. Install it on your own phone first, over the app you have.
+3. On the publisher page open **release a new android app**, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out" with the link. It also gives you a message to copy into the class group.
+
+If it says the APK is **signed with a different key**, don't share that APK: it can't install over the app students have, and uninstalling deletes their attendance. Build it on the usual laptop.
+
+## Without a token (the by-hand way)
+
+If one-click publishing is off, the button is **make the files**, and the page shows the steps:
+
+1. Click **make the files**.
+2. **Upload the week's file.** Click **download T5-W08-r1.json** (the name changes each week), open the **upload page** link, drag the file in and click **Commit changes**. The name must be exactly what the page shows: if your browser saved it as `T5-W08-r1 (1).json`, rename it first.
+3. **Replace latest.json.** Click **copy latest.json**, open the **latest.json on github** link, click in the text, press **ctrl+a** (cmd+a on a Mac) and **ctrl+v**, then click **Commit changes** twice. (The very first time this step is called **create latest.json**: just paste.)
+4. Click **check it's live** and wait for **live ✓**.
+
+If you close the page halfway, open it again: it remembers the files it made. It won't make new files until all of them are on the site; if you never uploaded them, click **forget these files**.
 
 ## If the publisher stops you
 
 | it says | do this |
 |---|---|
+| "someone published from another computer or browser" | Nothing was published. The page has read the feed again: look at the checks once more and click **publish**. |
+| "the token is no longer valid" or "this token can't change the schedule" | Click **new token** and make another (2 minutes). Check **schedule** is picked and **Contents** is **Read and write**. |
+| "the internet dropped at the very end" | Click **check it's live** before anything else: it may have arrived. |
+| "the published weeks couldn't be loaded" | Names weren't compared. Wait a minute and reload the page. |
 | "don't overlap the published week N" | Claude kept last week's number. Ask Claude to fix the week number. |
 | "overlap the published week N" | This is last week's sheet (or last week's dates) with a new week number. Ask Claude again with this week's .xlsx and PDF. |
 | "classes are dated in the published week N" | Some classes in this sheet are dated in another week. Tick only if that's right; otherwise ask Claude to fix the dates. |
@@ -76,12 +96,12 @@ Publish forward: correct the JSON and publish it again; it becomes the next revi
 
 A file published in the wrong slot can be taken off the list under "other feed settings". That stops new installs getting it; students who already have it keep its classes until a corrected sheet replaces them.
 
-If the account was ever taken over: after getting it back (and changing passwords), open the publisher. Check the message for everyone, the android version and the files listed under "other feed settings", and clear or take off anything you didn't publish, then make latest.json. If the feed is broken, the publisher asks you to load a good copy instead: open latest.json in the repository, click **History**, open the last good version, download it, and load it in the publisher. The new latest.json is then numbered above the broken one (when its number can still be read), so phones that already took the bad one accept the fix.
+If the account was ever taken over: after getting it back (and changing passwords), open the publisher. Check the message for everyone, the android version and the files listed under "other feed settings", and clear or take off anything you didn't publish, then publish that. Delete every token you don't know on GitHub. If the feed is broken, the publisher asks you to load a good copy instead: open latest.json in the repository, click **History**, open the last good version, download it, and load it in the publisher. The new latest.json is then numbered above the broken one (when its number can still be read), so phones that already took the bad one accept the fix.
 
 ## Other things the publisher page can do (under "other feed settings")
 
-- **Message for everyone:** one line on every student's Home until a date you pick (a week ahead unless you change it), for example "no classes on monday 20 oct (diwali)". Click **make latest.json with only these changes**, then do the page's steps 3 and 4 (replace latest.json, check it's live). Changing only the date doesn't show it again to students who dismissed it.
-- **Android app version:** when a new APK is out, fill in its version, code and a link on the club's GitHub. Whoever built the app gives you the version and code. Older APKs then show "roll call x.y.z is out". The page refuses a link anywhere else, or one with "%" or ".." in it (the apps would ignore it).
+- **Message for everyone:** one line on every student's Home until a date you pick (a week ahead unless you change it), for example "no classes on monday 20 oct (diwali)". Then click **publish only these changes** (without a token: **make latest.json with only these changes**, and the last two steps by hand). Changing only the date doesn't show it again to students who dismissed it.
+- **Android app version:** publishing an APK fills this in by itself (see "A new Android app"). Type it only if you shared the APK another way: its version, code and a link on the club's GitHub. Older APKs then show "roll call x.y.z is out". The page refuses a link anywhere else, or one with "%" or ".." in it (the apps would ignore it).
 - **Take a file off the list:** see "Fixing a mistake".
 
 ## Files here
@@ -91,6 +111,7 @@ If the account was ever taken over: after getting it back (and changing password
 | `latest.json` | the list of current files (made by the publisher; never edit by hand) |
 | `T5-W07-r1.json`… | the published weekly sheets (never edited; a revision is a new file) |
 | `publisher.html` | the publisher page (use it on the site; a downloaded copy works but can go out of date) |
+| `app/` | the Android APKs, and the fingerprint of the key they are signed with (`signing-key.txt`; never edit it) |
 | `.nojekyll` | an empty file that makes the site update faster (see "Once") |
 | `weekly_schedule_to_json_prompt.md` | the Claude prompt for weekly sheets |
 | `exam_schedule_to_json_prompt.md` | the Claude prompt for exam schedules |
@@ -103,8 +124,9 @@ Old weeks can stay. Each file is about 50 KB.
 - The **organization** owns the repository, not a person. Keep **at least two owners**, each signing in with their own GitHub account and two-factor login switched on: the maintainer, the successor, and ideally a faculty adviser or alum as a long-term owner.
 - Turn on two-factor login for everyone: Organization **Settings → Authentication security → Require two-factor authentication**.
 - **Handover, in the last trimester:**
-  1. Invite the successor as an **Owner** (Organization → People → Invite).
-  2. The successor publishes two real weeks while you watch, including one revision.
-  3. Walk them through this README and the publisher page.
-  4. Before you leave, remove yourself (or stay on as an alum owner if you're happy to).
+  1. Invite the successor as an **Owner** (Organization → People → Invite). They make their own token on their own laptop.
+  2. Give them the signing key privately: the file `%LOCALAPPDATA%\RollCall\signing\rollcall.keystore` on the build laptop, to put in the same place on theirs. Never on GitHub or in a group.
+  3. The successor publishes two real weeks while you watch, including one revision.
+  4. Walk them through this README and the publisher page.
+  5. Before you leave, delete your token and remove yourself (or stay on as an alum owner if you're happy to).
 - **If the maintainer disappears:** any other owner adds a new maintainer the same day. Until then, the apps keep the timetable they have, and students can still import files by hand.
