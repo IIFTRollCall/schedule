@@ -17,7 +17,7 @@ and import the files it lists. Nobody forwards JSON files on WhatsApp any more.
 It keeps itself up to date: publishing a week or a new Android app changes it too. The iPhone app's address is the one thing it can't work out, so it is in `links.json`:
 
 ```json
-{ "iphone": "https://the-iphone-app's-address/" }
+{ "iphone": "https://iiftrollcall.netlify.app/" }
 ```
 
 Change that only if the iPhone app really moves. Students' marks belong to its address: at a new address they would start empty.
