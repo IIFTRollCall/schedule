@@ -1,8 +1,8 @@
 {
   "kind": "rollcall-schedule-feed",
   "feedVersion": 1,
-  "sequence": 29968978,
-  "publishedAt": "2026-12-25T00:28:28+05:30",
+  "sequence": 29969031,
+  "publishedAt": "2026-12-25T01:21:03+05:30",
   "trimester": "V",
   "entries": [
     {
@@ -92,6 +92,17 @@
       "from": "2026-12-21",
       "to": "2026-12-27",
       "note": null
+    },
+    {
+      "id": "T5-endterm",
+      "file": "T5-endterm-r1.json",
+      "sha256": "787a6a3a31fa3e5733c7688669c27a7a7c7c2b225555c87772b3324050804cbe",
+      "bytes": 4113,
+      "revision": 1,
+      "label": "end-term exams",
+      "from": "2027-01-04",
+      "to": "2027-01-09",
+      "note": null
     }
   ],
   "notice": null,
@@ -100,5 +111,6 @@
     "latestVersionName": "4.5.2",
     "link": "https://github.com/iiftrollcall/schedule/releases/tag/v4.5.2"
   },
+  "recap": null,
   "movedTo": null
 }
