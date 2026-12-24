@@ -10,6 +10,20 @@ and import the files it lists. Nobody forwards JSON files on WhatsApp any more.
 
 ---
 
+## The one link for students
+
+**https://iiftrollcall.github.io/schedule/** is the link to share: in the class group, on a poster, with a new batch. On an Android phone it offers the newest APK, on an iPhone the iPhone app with its three steps, and on a laptop a QR code to scan. Below that, anyone can read the published weeks and exams, section by section.
+
+It keeps itself up to date: publishing a week or a new Android app changes it too. The iPhone app's address is the one thing it can't work out, so it is in `links.json`:
+
+```json
+{ "iphone": "https://the-iphone-app's-address/" }
+```
+
+Change that only if the iPhone app really moves. Students' marks belong to its address: at a new address they would start empty.
+
+---
+
 ## Once: turn on one-click publishing (3 minutes, on the maintainer's own laptop)
 
 1. Open the publisher page: https://iiftrollcall.github.io/schedule/publisher.html and bookmark it.
@@ -49,7 +63,7 @@ Optional: post one line in the class group, for example "week 8 is out, open rol
 
 1. In the unzipped `android-native` folder, double-click **Build Roll Call.cmd**. `RollCall-<version>.apk` appears on the Desktop.
 2. Install it on your own phone first, over the app you have.
-3. On the publisher page open **android app** in the menu, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out" with the link. It also gives you a message to copy into the class group.
+3. On the publisher page open **android app** in the menu, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out". From 4.7.0 on they download and install it themselves (Android asks each student once to allow it); older ones open the link in the browser. It also gives you a message to copy into the class group.
 
 If it says the APK is **signed with a different key**, don't share that APK: it can't install over the app students have, and uninstalling deletes their attendance. Build it on the usual laptop.
 
