@@ -13,7 +13,7 @@ and import the files it lists. Nobody forwards JSON files on WhatsApp any more.
 ## Once: turn on one-click publishing (3 minutes, on the maintainer's own laptop)
 
 1. Open the publisher page: https://iiftrollcall.github.io/schedule/publisher.html and bookmark it.
-2. Click **turn on one-click publishing** and follow its four steps. They make a GitHub **token**: a password that can only change this repository. Most of GitHub's form is filled in for you; you choose **Only select repositories → schedule** and check that **Contents** says **Read and write**.
+2. Open **one-click** in the menu and follow its four steps. They make a GitHub **token**: a password that can only change this repository. Most of GitHub's form is filled in for you; you choose **Only select repositories → schedule** and check that **Contents** says **Read and write**.
 3. Paste the token and click **turn it on**. The page tests it, and changes nothing students see.
 
 The token lives in that browser only and lasts a year; the page warns you three weeks before it ends. **Never** send it to anyone: each maintainer makes their own. Laptop lost or sold? Delete the token on GitHub (your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens**): it stops working at once.
@@ -23,13 +23,14 @@ The token lives in that browser only and lasts a year; the page warns you three 
 ## Every week
 
 1. **Claude:** give it `weekly_schedule_to_json_prompt.md` with this week's .xlsx and the PDF. Download the JSON. (Last week's JSON is no longer needed.)
-2. **The publisher page:** drop the JSON in and read what it says:
+2. **The publisher page:** drop the JSON in. The week fills the page as a table (or a day by day grid), and the review sits beside it (above it on a phone or tablet). Read what it says:
+   - **to do:** what still stands between you and publishing. Click a line to jump to it;
    - **answer this first:** a course or professor that might be the same as a published one. Pick an answer. If you're not sure, look at the sheet's footer;
    - **corrected to match the published weeks:** spellings the page put back by itself. A respelled course code would make a second subject on every phone;
    - the **checks**: a red box stops you; a yellow box is worth a look ("claude wasn't sure: ..." lines are Claude's own doubts); a yellow box with a checkbox needs you to tick it; a yellow box with a text box needs you to type the number it asks for;
-   - for a revised sheet, **what changed from the published version**;
+   - for a revised sheet, **changed since the published version**;
    - the **notes students will see**: every student sees the first 8, so make sure they read well;
-   - **the week itself**, day by day, for everyone or one section. Compare it with IIFT's sheet. In a revised sheet, changed classes are outlined.
+   - **what students will see:** the week itself, for everyone or one section. The lit A, B and C show who each class is for. Compare it with IIFT's sheet. In a revised sheet, changed classes are marked, and **changed** shows only those.
 3. Click **publish**. The page puts both files on GitHub in one go and says **live ✓** when phones can get them (1 to 5 minutes). You can close the page meanwhile.
 
 Optional: post one line in the class group, for example "week 8 is out, open roll call".
@@ -48,7 +49,7 @@ Optional: post one line in the class group, for example "week 8 is out, open rol
 
 1. In the unzipped `android-native` folder, double-click **Build Roll Call.cmd**. `RollCall-<version>.apk` appears on the Desktop.
 2. Install it on your own phone first, over the app you have.
-3. On the publisher page open **release a new android app**, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out" with the link. It also gives you a message to copy into the class group.
+3. On the publisher page open **android app** in the menu, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out" with the link. It also gives you a message to copy into the class group.
 
 If it says the APK is **signed with a different key**, don't share that APK: it can't install over the app students have, and uninstalling deletes their attendance. Build it on the usual laptop.
 
@@ -78,8 +79,8 @@ If you close the page halfway, open it again: it remembers the files it made. It
 | "older than the feed's trimester" | See "A sheet for an older trimester" above. Type the number only for a new batch or to undo a mistaken switch. |
 | "takes away an exam or quiz" | Tick only if those exams or quizzes really were cancelled. Otherwise ask Claude for the full exam sheet. |
 | "github's own copy of latest.json couldn't be read" | GitHub lets the page read it 60 times an hour, or your network blocks it. Click **try again** in a few minutes. Tick the box only if you're sure nobody published from another computer or browser in the last 10 minutes. |
-| "isn't on the site as latest.json lists it" (red box at the top) | That file was never uploaded, or went up under another name. Upload the copy you downloaded with exactly the name shown. No copy? Drop that sheet's JSON in step 1 and click **download ... again**. |
-| "doesn't list ... was never published" | Someone published from another computer or browser on top of an older list, so your files never went out. Drop your JSON in step 1 again and make new files. |
+| "isn't on the site as latest.json lists it" (red box at the top) | That file was never uploaded, or went up under another name. Upload the copy you downloaded with exactly the name shown. No copy? Drop that sheet's JSON on the page and click **download ... again**. |
+| "doesn't list ... was never published" | Someone published from another computer or browser on top of an older list, so your files never went out. Drop your JSON on the page again and make new files. |
 | "written as 9.3 without quotes" | Ask Claude to put every time, date and room in quotes. |
 | "exactly the file already published" | Nothing to do: it's already out. |
 | "the files made here at ... aren't on github yet" or "aren't all on the site yet" | Finish steps 3 to 5 on the page for those files, or click **forget these files** if you never uploaded them. |
@@ -88,22 +89,24 @@ If you close the page halfway, open it again: it remembers the files it made. It
 | "the paste went wrong" | Open latest.json on GitHub again, select everything, paste and click **Commit changes**. |
 | "can't be built on" | latest.json on GitHub is broken. Load a good copy (see "Fixing a mistake"). |
 | "newer than this copy of the publisher page" | You're using a downloaded copy. Open the page on the site instead. |
-| "already published as" | That exact file is already up in another slot. If that slot was wrong, take it off the list under "other feed settings" first. |
+| "already published as" | That exact file is already up in another slot. If that slot was wrong, take it off the list under **weeks** first. |
 | "the live feed says it has moved" or "impossible sequence number" | Someone edited latest.json by hand. Ask the other owner what happened before publishing; see "Fixing a mistake". |
 
 ## Fixing a mistake
 
 Publish forward: correct the JSON and publish it again; it becomes the next revision. **Don't** restore an old `latest.json` from the history: the apps ignore any `latest.json` older than one they've already seen, and the next publish would build on the old list. If something looks badly wrong, ask in the class group for students to hold on, then publish the fix.
 
-A file published in the wrong slot can be taken off the list under "other feed settings". That stops new installs getting it; students who already have it keep its classes until a corrected sheet replaces them.
+A file published in the wrong slot can be taken off the list: open **weeks**, click **take off** in its row, then **publish only these changes**. That stops new installs getting it; students who already have it keep its classes until a corrected sheet replaces them.
 
-If the account was ever taken over: after getting it back (and changing passwords), open the publisher. Check the message for everyone, the android version and the files listed under "other feed settings", and clear or take off anything you didn't publish, then publish that. Delete every token you don't know on GitHub. If the feed is broken, the publisher asks you to load a good copy instead: open latest.json in the repository, click **History**, open the last good version, download it, and load it in the publisher. The new latest.json is then numbered above the broken one (when its number can still be read), so phones that already took the bad one accept the fix.
+If the account was ever taken over: after getting it back (and changing passwords), open the publisher. Check **message**, **android app** and **weeks**, and clear or take off anything you didn't publish, then publish that. Delete every token you don't know on GitHub. If the feed is broken, the publisher asks you to load a good copy instead: open latest.json in the repository, click **History**, open the last good version, download it, and load it in the publisher. The new latest.json is then numbered above the broken one (when its number can still be read), so phones that already took the bad one accept the fix.
 
-## Other things the publisher page can do (under "other feed settings")
+## Other things the publisher page can do
 
-- **Message for everyone:** one line on every student's Home until a date you pick (a week ahead unless you change it), for example "no classes on monday 20 oct (diwali)". Then click **publish only these changes** (without a token: **make latest.json with only these changes**, and the last two steps by hand). Changing only the date doesn't show it again to students who dismissed it.
-- **Android app version:** publishing an APK fills this in by itself (see "A new Android app"). Type it only if you shared the APK another way: its version, code and a link on the club's GitHub. Older APKs then show "roll call x.y.z is out". The page refuses a link anywhere else, or one with "%" or ".." in it (the apps would ignore it).
+- **Message for everyone** (under **message**): one line on every student's Home until a date you pick (a week ahead unless you change it), for example "no classes on monday 20 oct (diwali)". Then click **publish only these changes** (without a token: **make latest.json with only these changes**, and the last two steps by hand). Changing only the date doesn't show it again to students who dismissed it.
+- **Android app version** (under **android app**): publishing an APK fills this in by itself (see "A new Android app"). Type it only if you shared the APK another way: its version, code and a link on the club's GitHub. Older APKs then show "roll call x.y.z is out". The page refuses a link anywhere else, or one with "%" or ".." in it (the apps would ignore it).
+- **Look at any published week,** or download its file: under **weeks**.
 - **Take a file off the list:** see "Fixing a mistake".
+- **Shortcuts on a laptop:** ctrl+K (cmd+K on a Mac) finds any command, week or class. ctrl+enter publishes, U adds a JSON, R reads the feed again, / filters the classes, 1 to 5 switch pages, [ folds the menu.
 
 ## Files here
 

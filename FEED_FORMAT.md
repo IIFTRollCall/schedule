@@ -112,7 +112,7 @@ The publisher page never writes `movedTo` and refuses to publish while the live 
 
 Publish forward: run the publisher again with the corrected file. It becomes the next revision with a higher `sequence`. Don't restore an old `latest.json` from GitHub's history: phones that saw a newer one ignore it, and the next publish would build on the restored list.
 
-A wrong file can also be taken off the list (publisher page, "other feed settings"). That only stops new installs getting it; students who have it keep its classes until a corrected sheet replaces them.
+A wrong file can also be taken off the list (publisher page, "weeks"). That only stops new installs getting it; students who have it keep its classes until a corrected sheet replaces them.
 
 ## How the publisher page makes the files
 
