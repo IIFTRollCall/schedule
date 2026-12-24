@@ -1,0 +1,2 @@
+sha-256 of the certificate every roll call apk is signed with. the publisher page refuses an apk signed with any other key.
+70d13171794c971e32d839cbfa9932350974f9a0f39a7637b62b7a498a5a04f4
