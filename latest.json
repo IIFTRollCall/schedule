@@ -1,8 +1,8 @@
 {
   "kind": "rollcall-schedule-feed",
   "feedVersion": 1,
-  "sequence": 29953679,
-  "publishedAt": "2026-12-14T09:29:28+05:30",
+  "sequence": 29968977,
+  "publishedAt": "2026-12-25T00:27:31+05:30",
   "trimester": "V",
   "entries": [
     {
@@ -73,10 +73,10 @@
     },
     {
       "id": "T5-W10",
-      "file": "T5-W10-r1.json",
-      "sha256": "c549d196fc8675ddb3bc3772e20323f33b0cc7e9abd3c9554063c2b5708a2828",
-      "bytes": 9947,
-      "revision": 1,
+      "file": "T5-W10-r2.json",
+      "sha256": "460d0bdf2f0fe07b2052a774475d2b3f8331070c9bafb972c0b276a4b604cf7c",
+      "bytes": 10886,
+      "revision": 2,
       "label": "week 10",
       "from": "2026-12-14",
       "to": "2026-12-20",
