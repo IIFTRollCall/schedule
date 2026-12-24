@@ -28,7 +28,8 @@ The token lives in that browser only and lasts a year; the page warns you three 
    - **corrected to match the published weeks:** spellings the page put back by itself. A respelled course code would make a second subject on every phone;
    - the **checks**: a red box stops you; a yellow box is worth a look ("claude wasn't sure: ..." lines are Claude's own doubts); a yellow box with a checkbox needs you to tick it; a yellow box with a text box needs you to type the number it asks for;
    - for a revised sheet, **what changed from the published version**;
-   - the **notes students will see**: every student sees the first 8, so make sure they read well.
+   - the **notes students will see**: every student sees the first 8, so make sure they read well;
+   - **the week itself**, day by day, for everyone or one section. Compare it with IIFT's sheet. In a revised sheet, changed classes are outlined.
 3. Click **publish**. The page puts both files on GitHub in one go and says **live ✓** when phones can get them (1 to 5 minutes). You can close the page meanwhile.
 
 Optional: post one line in the class group, for example "week 8 is out, open roll call".
