@@ -95,6 +95,9 @@ If you close the page halfway, open it again: it remembers the files it made. It
 | "don't overlap the published week N" | Claude kept last week's number. Ask Claude to fix the week number. |
 | "overlap the published week N" | This is last week's sheet (or last week's dates) with a new week number. Ask Claude again with this week's .xlsx and PDF. |
 | "classes are dated in the published week N" | Some classes in this sheet are dated in another week. Tick only if that's right; otherwise ask Claude to fix the dates. |
+| "the published week N has this class too" | The class is in two weeks now. Brought forward? Publish this sheet, then week N again without it. Otherwise the class number here is wrong: ask Claude to check it. |
+| "has this class on a day that's gone by ... was it put off?" | Tick only if that class wasn't held. If it was, the class number in this sheet is wrong. |
+| "this revision doesn't have ... any more, but the published week N still does" | Phones show the class in week N again. If it's called off for good, publish week N without it as well. |
 | "the sheet's trimester ... is too long" | The apps read only the first 40 characters. Ask Claude to write just the trimester, like "V". |
 | "older than the feed's trimester" | See "A sheet for an older trimester" above. Type the number only for a new batch or to undo a mistaken switch. |
 | "takes away an exam or quiz" | Tick only if those exams or quizzes really were cancelled. Otherwise ask Claude for the full exam sheet. |
