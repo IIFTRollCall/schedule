@@ -1,8 +1,8 @@
 {
   "kind": "rollcall-schedule-feed",
   "feedVersion": 1,
-  "sequence": 29970257,
-  "publishedAt": "2026-12-25T21:47:57+05:30",
+  "sequence": 29970323,
+  "publishedAt": "2026-12-25T22:53:11+05:30",
   "trimester": "V",
   "entries": [
     {
@@ -107,9 +107,9 @@
   ],
   "notice": null,
   "android": {
-    "latestVersionCode": 40902,
-    "latestVersionName": "4.9.2",
-    "link": "https://iiftrollcall.github.io/schedule/app/RollCall-4.9.2.apk"
+    "latestVersionCode": 40903,
+    "latestVersionName": "4.9.3",
+    "link": "https://iiftrollcall.github.io/schedule/app/RollCall-4.9.3.apk"
   },
   "recap": {
     "trimester": 5,
