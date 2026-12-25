@@ -61,9 +61,15 @@ Optional: post one line in the class group, for example "week 8 is out, open rol
 
 ## A new Android app
 
-1. In the unzipped `android-native` folder, double-click **Build Roll Call.cmd**. `RollCall-<version>.apk` appears on the Desktop.
+The maintainer releases it from the private apps repository on GitHub: **Actions → publish → Run workflow**, after trying the test APK from its **Releases** page on their own phone. That puts the very same file here and tells every older app. From 4.7.0 on, apps download and install it themselves (Android asks each student once to allow it); older ones open the link in the browser.
+
+**By hand**, if GitHub's way isn't available:
+
+1. In the `android-native` folder, double-click **Build Roll Call.cmd** on the build laptop. `RollCall-<version>.apk` appears on the Desktop.
 2. Install it on your own phone first, over the app you have.
-3. On the publisher page open **android app** in the menu, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and older apps say "roll call x.y.z is out". From 4.7.0 on they download and install it themselves (Android asks each student once to allow it); older ones open the link in the browser. It also gives you a message to copy into the class group.
+3. On the publisher page open **android app** in the menu, drop the APK in and click **publish**. The page checks that it is Roll Call, newer than the last one and signed with the same key, puts it on the site, and gives you a message to copy into the class group.
+
+Use one way or the other for a version, not both. To undo a release, release the undone app with higher version numbers: phones never go back to a lower one.
 
 If it says the APK is **signed with a different key**, don't share that APK: it can't install over the app students have, and uninstalling deletes their attendance. Build it on the usual laptop.
 
@@ -144,8 +150,9 @@ Old weeks can stay. Each file is about 50 KB.
 - Turn on two-factor login for everyone: Organization **Settings → Authentication security → Require two-factor authentication**.
 - **Handover, in the last trimester:**
   1. Invite the successor as an **Owner** (Organization → People → Invite). They make their own token on their own laptop.
-  2. Give them the signing key privately: the file `%LOCALAPPDATA%\RollCall\signing\rollcall.keystore` on the build laptop, to put in the same place on theirs. Never on GitHub or in a group.
-  3. The successor publishes two real weeks while you watch, including one revision.
-  4. Walk them through this README and the publisher page.
-  5. Before you leave, delete your token and remove yourself (or stay on as an alum owner if you're happy to).
+  2. Give them the signing key privately: the file `%LOCALAPPDATA%\RollCall\signing\rollcall.keystore` on the build laptop, to put in the same place on theirs. Never in a repository file or a group (on GitHub it lives only as a secret of the private apps repository).
+  3. Hand over the apps too: the private apps repository, its three secrets, and the Netlify account behind `iiftrollcall.netlify.app`. They belong to a person, not to this organization, and without them nobody can update either app. The steps are in that repository's README.
+  4. The successor publishes two real weeks while you watch, including one revision.
+  5. Walk them through this README and the publisher page.
+  6. Before you leave, delete your token and remove yourself (or stay on as an alum owner if you're happy to).
 - **If the maintainer disappears:** any other owner adds a new maintainer the same day. Until then, the apps keep the timetable they have, and students can still import files by hand.
